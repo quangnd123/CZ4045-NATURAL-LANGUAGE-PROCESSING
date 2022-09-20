@@ -91,7 +91,6 @@ def preprocess_data(df):
     df_copy['Comment'].replace('', np.nan, inplace=True)
     df_copy['Comment'].replace(' ', np.nan, inplace=True)
     df_copy.dropna(subset=("Comment",), inplace=True)
-    df_copy
 
     # Convert contractions e.g. "I'm" to "I am"
     print("Converting contractions")
@@ -126,6 +125,6 @@ def preprocess_data(df):
 
     # lemmatization
     print("Lematization")
-    df_copy["Comment"] = df_copy["Comment"].parallel_apply(lemmatize_text)
+    df_copy["Comment"] = df_copy["Comment"].apply(lemmatize_text)
 
     return df_copy

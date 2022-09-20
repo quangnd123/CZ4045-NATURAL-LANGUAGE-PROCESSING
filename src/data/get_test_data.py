@@ -4,7 +4,7 @@ import os
 
 RAW_DATA_PATH = "../../data"
 
-api_client = YoutubeAPIClient(api_key="AIzaSyBtiwTNzTrRKn34sESw5cFa47o9H6LgBvA")
+api_client = YoutubeAPIClient(api_key="API_KEY_HERE")
 
 videos = ["POe9SOEKotk", "rk-yNZj3qv0", "mfsFTWdRfkw", "ht8IxB6MnSI", "Z25FKij8_eA",
           "SdLShOCvVeM", "D4qAQYlgZQs", "0-wPm99PF9U", "nyPcE29NNBU", "Rsxao9ptdmI"
