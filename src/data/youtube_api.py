@@ -17,7 +17,8 @@ class YoutubeAPIClient:
         )
         response = request.execute()
         comments = response['items']
-        return comments, response['nextPageToken']
+        next_page_token = response['nextPageToken'] if 'nextPageToken' in response else None
+        return comments, next_page_token
 
     def get_n_newest_comments(self, video_id, n=100):
         all_comments = []
