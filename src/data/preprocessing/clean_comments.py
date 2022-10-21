@@ -1,17 +1,14 @@
 # Imports
 import numpy as np
 import string
-import pandas as pd
 from pandarallel import pandarallel
 pandarallel.initialize(progress_bar=True)
 
-from constants import contractions
+from notebooks.constants import contractions
 
 import nltk
 w_tokenizer = nltk.tokenize.WhitespaceTokenizer()
 lemmatizer = nltk.stem.WordNetLemmatizer()
-
-from nltk.tokenize import TreebankWordTokenizer
 
 #Please download these resources if you have'nt
 # nltk.download('stopwords')
