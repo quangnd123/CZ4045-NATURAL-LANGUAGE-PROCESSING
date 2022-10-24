@@ -18,6 +18,7 @@ from nltk.corpus import stopwords
 from spacy_language_detection import LanguageDetector
 from spacy.language import Language
 import spacy
+import cleantext
 
 def get_lang_detector(nlp, name):
         return LanguageDetector(seed=123)
@@ -79,6 +80,17 @@ def filter_non_english_pycld2(df, threshold=0.2):
 
 # Data Preprocessing Function
 # Assumption: DataFrame has a Comment column
+def select_proper_data(df):
+    df_copy = df.copy()
+
+    df_copy["IsValid"] = df_copy["Comment"].parallel_apply(lambda text: cleantext.replace_urls(text, replace_with=" URL "))\
+        .parallel_apply(convertContractions)\
+        .parallel_apply(filterPrintable)\
+        .parallel_apply(check_sentence_pycld2)\
+        .parallel_apply(lambda x: x > 0.2)
+
+    return df[df_copy["IsValid"]]
+
 def preprocess_data(df):
     # ------------- Process the initial data -------------#
     df_copy = df.copy()
