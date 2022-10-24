@@ -101,6 +101,15 @@ def preprocess_data(df):
     df_copy['Comment'].replace(' ', np.nan, inplace=True)
     df_copy.dropna(subset=("Comment",), inplace=True)
 
+    print("Replacing urls")
+    df_copy['Comment'] = df_copy["Comment"].parallel_apply(lambda text: cleantext.replace_urls(text))
+
+    print("Replacing emails")
+    df_copy['Comment'] = df_copy["Comment"].parallel_apply(lambda text: cleantext.replace_emails(text))
+
+    print("Replacing numbers")
+    df_copy['Comment'] = df_copy["Comment"].parallel_apply(lambda text: cleantext.replace_numbers(text))
+
     # Convert contractions e.g. "I'm" to "I am"
     print("Converting contractions")
     df_copy["Comment"] = df_copy["Comment"].parallel_apply(convertContractions)
@@ -130,10 +139,12 @@ def preprocess_data(df):
 
     # Remove duplicate comments
     print("Removing duplicates")
-    df_copy.drop_duplicates(subset="Comment")
+    df_copy.drop_duplicates(subset="Comment", inplace=True)
 
     # lemmatization
     print("Lematization")
     df_copy["Comment"] = df_copy["Comment"].apply(lemmatize_text)
+
+    df_copy["Sentiment"] = df_copy["Sentiment"].astype(int)
 
     return df_copy
