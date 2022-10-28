@@ -1,0 +1,15 @@
+tensorflow==2.10.0
+keras
+numpy
+pandas
+sklearn
+tensorflow_addons
+spacy
+google-api-python-client == 2.65.0
+pandarallel
+nltk
+spacy-language-detection==0.2.1
+cleantext
+pycld2
+ekphrasis
+tqdm
