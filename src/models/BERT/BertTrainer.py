@@ -20,6 +20,9 @@ class BERTTrainer(Trainer):
         self.model_path = "models/BERT/"
         self.tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
 
+    '''
+        Train model
+    '''
     def train(self, train_df, val_df):
         # convert train and val data to suitable format
         train_InputExamples = self.convert_data_to_examples(train_df, "Comment", "Sentiment")
@@ -66,6 +69,9 @@ class BERTTrainer(Trainer):
 
         return hist 
 
+    '''
+        Evaluate model
+    '''
     def evaluate(self, test_df) -> dict:
         # convert data to suitable format
         test_InputExamples = self.convert_data_to_examples(test_df, "Comment", "Sentiment")
@@ -90,7 +96,9 @@ class BERTTrainer(Trainer):
                         }
         return evaluation_dict
 
-
+    '''
+        Convert dataframe into examples
+    '''
     def convert_data_to_examples(self, df_to_trf, DATA_COLUMN, LABEL_COLUMN): 
         transformed_input_example = df_to_trf.apply(lambda x: InputExample(guid=None, # Globally unique ID for bookkeeping, unused in this case
                                                                 text_a = x[DATA_COLUMN], 
@@ -99,6 +107,10 @@ class BERTTrainer(Trainer):
         
         return transformed_input_example
 
+    '''
+        Convert examples into a tensorflow dataset. This is so that 
+        it will be able to fit in the BERT model.
+    '''
     def convert_examples_to_tf_dataset(self, examples, tokenizer):
         features = [] # holds InputFeatures to be converted later
 
@@ -147,6 +159,9 @@ class BERTTrainer(Trainer):
             ),
         )
 
+    '''
+        Compile model
+    '''
     def compile_model(self):
         self.model.compile(
                     optimizer=tf.keras.optimizers.Adam(learning_rate=3e-5, epsilon=1e-08, clipnorm=1.0), 

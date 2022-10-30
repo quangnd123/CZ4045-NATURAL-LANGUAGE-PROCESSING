@@ -13,11 +13,17 @@ class BERTPredictor(Predictor):
         self.model_path = "models/BERT/"
         self.tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
 
+    '''
+        Load model, then weights of trained model
+    '''
     def load_model(self):
         ckpt = tf.train.latest_checkpoint(self.model_path)
         self.model = TFBertForSequenceClassification.from_pretrained("bert-base-uncased", num_labels=3)
         self.model.load_weights(ckpt)
 
+    '''
+       Predict
+    '''
     def predict(self, texts: List[str]):
         tf_batch = self.tokenizer(texts, max_length=128, padding=True, truncation=True, return_tensors='tf')
         prediction = self.model(tf_batch)
