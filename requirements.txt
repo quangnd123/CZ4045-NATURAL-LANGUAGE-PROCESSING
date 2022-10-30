@@ -13,3 +13,4 @@ cleantext
 pycld2
 ekphrasis
 tqdm
+transformers
