@@ -27,7 +27,8 @@ class BERTPredictor(Predictor):
     def predict(self, texts: List[str]):
         tf_batch = self.tokenizer(texts, max_length=128, padding=True, truncation=True, return_tensors='tf')
         prediction = self.model(tf_batch)
-        predicted = tf.argmax(prediction, axis=1)
+        tf_predictions = tf.nn.softmax(prediction[0], axis=-1)
+        predicted = tf.argmax(tf_predictions, axis=1)
         predicted = predicted.numpy()
 
         labels = ["Negative", "Neutral", "Positive"]
