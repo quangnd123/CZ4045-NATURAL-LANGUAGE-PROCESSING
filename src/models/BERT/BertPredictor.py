@@ -9,7 +9,6 @@ class BERTPredictor(Predictor):
 
     def __init__(self):
         super().__init__()
-        self.vectorize_layer = None
         self.model_path = "models/BERT/"
         self.tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
 
@@ -28,15 +27,18 @@ class BERTPredictor(Predictor):
         tf_batch = self.tokenizer(texts, max_length=128, padding=True, truncation=True, return_tensors='tf')
         prediction = self.model(tf_batch)
         tf_predictions = tf.nn.softmax(prediction[0], axis=-1)
-        predicted = tf.argmax(tf_predictions, axis=1)
-        predicted = predicted.numpy()
 
-        labels = ["Negative", "Neutral", "Positive"]
-        final_list = []
-        for p in predicted:
-            final_list.append(labels[p])
+        return [{"Negative":p[0], "Neutral":p[1], "Positive":p[2]} for p in tf_predictions.numpy()]
 
-        return final_list
+        # predicted = tf.argmax(tf_predictions, axis=1)
+        # predicted = predicted.numpy()
+
+        # labels = ["Negative", "Neutral", "Positive"]
+        # final_list = []
+        # for p in predicted:
+        #     final_list.append(labels[p])
+
+        # return final_list
 
 
 #How to run
